@@ -1,3 +1,5 @@
+import csv
+from io import StringIO
 from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
@@ -34,6 +36,26 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
     async def test_filter(self):
         r=await self.client.get("/api/report",params={"country":"no match"})
         self.assertEqual(r.json()["summary"]["sales"],0)
+
+    async def test_monthly_export_reconciles_with_filtered_report(self):
+        full = (await self.client.get("/api/report")).json()
+        params = {"category": full["options"]["categories"][0], "start": "2023-02-01"}
+        report = (await self.client.get("/api/report", params=params)).json()
+        csv_response = await self.client.get("/api/monthly.csv", params=params)
+        self.assertIn("attachment", csv_response.headers["content-disposition"])
+        rows = list(csv.DictReader(StringIO(csv_response.text)))
+        self.assertTrue(rows)
+        self.assertEqual([row["month"] for row in rows], [row["month"] for row in report["monthly"]])
+        self.assertEqual(sum(int(row["net_cents"]) for row in rows), report["summary"]["net_cents"])
+        self.assertEqual(sum(int(row["sales"]) for row in rows), report["summary"]["sales"])
+
+    async def test_export_empty_and_invalid_filters(self):
+        empty = await self.client.get("/api/monthly.csv", params={"country": "no match"})
+        reader = csv.DictReader(StringIO(empty.text))
+        self.assertIn("net_cents", reader.fieldnames)
+        self.assertEqual(list(reader), [])
+        bad = await self.client.get("/api/monthly.csv?start=2025-01-01&end=2024-01-01")
+        self.assertEqual(bad.status_code, 400)
 
     async def test_invalid_date(self):
         self.assertEqual((await self.client.get("/api/report?start=bad")).status_code,422)

@@ -20,6 +20,10 @@ with sync_playwright() as p:
         page.select_option("#range","30")
         expect(page.locator("#chart polyline").first).to_have_attribute("points",__import__("re").compile(r"^.+$"))
         assert len(page.locator("#chart polyline").first.get_attribute("points").split())==30
+        expect(page.locator("#window-misses")).to_contain_text(" / 30")
+        expect(page.locator("#worst-error")).to_contain_text("Largest absolute error")
+        page.select_option("#range","60")
+        expect(page.locator("#window-misses")).to_contain_text(" / 60")
         assert page.locator("#error").is_hidden(), "Dashboard error"
         assert not errors,errors
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Horizontal overflow"

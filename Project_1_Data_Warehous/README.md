@@ -4,8 +4,8 @@ Portfolio project by **Yasaman Yord** · SQL · Python · SQLite · FastAPI · B
 
 > An evolution of the original Wholesale Furniture Sales Data Warehouse exercise into a complete, reproducible analytics application. Built to demonstrate the same engineering discipline as [BrokerAssist AI](https://github.com/yasamanyord/brokerassist-ai): a real workflow, verifiable outputs, failure boundaries, and a documented handoff.
 
-[![Warehouse checks](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/warehouse-checks.yml/badge.svg)](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/warehouse-checks.yml)
-**Status:** core pipeline and API verified locally; [all three GitHub Actions jobs passed](https://github.com/yasamanyord/Data_Science_Portfolio/actions/runs/45825862505). Synthetic/local portfolio system, not a deployed enterprise warehouse.
+[![Warehouse checks](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/warehouse-checks.yml/badge.svg)](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/warehouse-checks.yml)
+**Status:** core pipeline and API verified locally; [all three GitHub Actions jobs passed](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/runs/45825862505). Synthetic/local portfolio system, not a deployed enterprise warehouse.
 
 ## 1. Business problem
 
@@ -23,7 +23,7 @@ Furniture Sales Intelligence turns incoming sale-line CSV batches into an audita
 | Financial accuracy | Exact integer USD cents, generated net revenue, schema constraints, explicit denominators for KPIs |
 | Analytics | Advanced SQL joins, CTEs, window ranks, calendar year-over-year comparison, repeat customer analysis |
 | Consumption | Responsive dashboard, date/category/country filters, read-only FastAPI endpoints, OpenAPI and CSV export |
-| Reliability | 51 automated unit/integration/API tests, 10 independent data-quality checks, negative controls and a versioned regression baseline |
+| Reliability | 53 automated unit/integration/API tests, 10 independent data-quality checks, negative controls and a versioned regression baseline |
 | Operations | CLI release gate, health endpoint, batch history, online backup and recovery verification, Windows launcher, Docker Compose and GitHub Actions |
 | Original project | Original three SQL scripts retained unchanged; opt-in adapter tested against all 100 original sale rows |
 
@@ -31,7 +31,7 @@ No commercial data, paid API keys, external CRM providers, or cloud accounts are
 
 ## Dashboard preview
 
-![Actual dashboard browser screenshot captured by GitHub Actions](docs/dashboard-preview.png)
+![Sales dashboard and monthly export on the fictional warehouse](docs/dashboard-preview.png)
 
 Actual 1440px desktop screenshot from the passing automated Playwright test, using fictional data and live warehouse calculations. See the [mobile preview](docs/dashboard-mobile.png) and [verification record](evidence/ci_verification.md).
 
@@ -72,7 +72,7 @@ Windows terminal alternative after creating the virtual environment:
 docker compose up --build
 ```
 
-The container runs as a non-root user, binds only to localhost on the host, uses a persistent named demo volume and has a health check. Docker was unavailable locally; the [actual GitHub Actions container smoke test](https://github.com/yasamanyord/Data_Science_Portfolio/actions/runs/45825862505) built and ran the container, then verified the API and quality checks.
+The container runs as a non-root user, binds only to localhost on the host, uses a persistent named demo volume and has a health check. Docker was unavailable locally; the [actual GitHub Actions container smoke test](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/runs/45825862505) built and ran the container, then verified the API and quality checks.
 
 ### Demonstration
 
@@ -81,7 +81,7 @@ The container runs as a non-root user, binds only to localhost on the host, uses
 - Product and region: category revenue, regional mix and top product types.
 - Data quality: the ten reconciliation checks run against the current warehouse.
 - Operations: ingestion audit outcomes and the API documentation.
-- Filter by date, country and category; reset to the whole dataset.
+- Select **Bedroom**, apply the filter, then choose **Download monthly CSV**. Sum the sale lines to reconcile the export with the dashboard. The CSV stores monetary values in integer USD cents. The download uses the applied filters and reads the warehouse at download time.
 
 See the [five-minute interview demo](docs/demo_script.md).
 
@@ -192,7 +192,7 @@ The [actual local validation report](evidence/validation.json) contains measured
 
 | Verified scenario | Result |
 |---|---:|
-| Automated unit, integration and API tests | 51 passed |
+| Automated unit, integration and API tests | 53 passed |
 | Independent quality checks | 10/10 passed |
 | Original source converted with explicit demo assumptions | 100 sale lines |
 | Default seeded dataset | 5,000 sale lines |
@@ -205,7 +205,7 @@ The [actual local validation report](evidence/validation.json) contains measured
 
 The 5,000-row synthetic seed generated 53,373 units, 250 distinct customer IDs, 10 product IDs and **$17,068,102.00 net revenue** (fictional analytical test data, not real sales). Every value above is reconciled independently from the generated CSV. Local timings are included in the evidence report for reproducibility, not presented as production performance guarantees.
 
-The [verified GitHub Actions run](https://github.com/yasamanyord/Data_Science_Portfolio/actions/runs/45825862505) passed all three jobs, including the real Chromium desktop/mobile smoke suite and Docker image build and runtime smoke. Browser and Docker binaries were unavailable locally; these checks were validated on the hosted runner. See [CI evidence and observed fixes](evidence/ci_verification.md).
+The [verified GitHub Actions run](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/runs/45825862505) passed all three jobs, including the real Chromium desktop/mobile smoke suite and Docker image build and runtime smoke. The dashboard and its offline API reference also have a local Chromium walkthrough. See [CI evidence and observed fixes](evidence/ci_verification.md).
 
 ## 6. Ingest your next synthetic batch
 
@@ -241,9 +241,10 @@ For actual business data, obtain sign-off on those meanings/currency before any 
 | `/` | Browser dashboard |
 | `/health` | Database/schema readiness |
 | `/api/report?start=2025-01-01&end=2025-12-31&category=Bedroom` | Filtered KPIs, trend, category/region and product aggregates |
+| `/api/monthly.csv` | Download monthly aggregates using the same date, category and country filters as the report |
 | `/api/quality` | Whole-warehouse reconciliation |
 | `/api/runs?limit=20` | Recent batch operational history |
-| `/docs` | Interactive OpenAPI documentation |
+| `/docs` | Interactive OpenAPI documentation with locally served assets |
 
 The service opens read-only SQLite connections, uses parameterized SQL and never accepts an arbitrary SQL string or exposes a write endpoint. [SQL analytics](sql/002_analytical_queries.sql) expand the original three queries with calendar-aware rankings and window functions. Follow the [Power BI integration guide](docs/power_bi.md) to import a monthly aggregate and use explicit metrics.
 

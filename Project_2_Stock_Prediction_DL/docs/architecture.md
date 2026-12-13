@@ -51,3 +51,7 @@ Automated unit and integration tests check parsing, missing/invalid values, dupl
 NumPy/JSON weights are small, deterministic and easy to inspect, avoiding unsafe pickle loading. Keras uses safe-mode loading for locally trusted artifacts. SHA-256 is integrity, not authenticity; malicious actors who can rewrite files can recompute hashes. For production, use signed artifacts, a controlled model registry, separate release approval, data access policy and independent evaluation. The data schema intentionally uses close-only observations; add normalized volume or OHLC with leakage tests and a schema/version migration if a client requires it.
 
 Original thesis files are preserved; the original scaler trained on the full series and the historic other_Models file includes prose mixed with code. The new pipeline replaces both in the operational path. The old README's numbers referenced an absent run_experiments.py, so those historical metrics are not treated as validated.
+
+### Dashboard diagnostics
+
+The read-only diagnostics endpoint summarizes the rounded holdout rows in the verified report, the same values plotted by the browser. It evaluates the full sample and the trailing 30 or 60 observations. Interval endpoints count as covered. Ties for largest absolute error resolve to the earliest session in the selected window. Window selection describes historical behavior and leaves the trained model and release decision unchanged.

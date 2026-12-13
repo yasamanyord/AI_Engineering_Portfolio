@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from . import __version__
 from .artifact import forecast, read_bundle
 from .data import load_csv
+from .evaluate import holdout_diagnostics
 
 log = logging.getLogger("uvicorn.error")
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +55,12 @@ def create_app(folder=None):
     @app.get("/api/report")
     def get_report():
         return report
+
+    @app.get("/api/diagnostics")
+    def diagnostics():
+        rows = report["holdout"]
+        return {key: holdout_diagnostics(window) for key, window in
+                (("all", rows), ("60", rows[-60:]), ("30", rows[-30:]))}
 
     @app.get("/api/forecast")
     def get_forecast():

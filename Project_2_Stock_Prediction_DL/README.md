@@ -3,7 +3,7 @@
 
 **Yasaman Yord · B.Sc. thesis evolution · Python · NumPy · TensorFlow/Keras · FastAPI · MLOps**
 
-[![MarketPulse checks](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/marketpulse.yml/badge.svg)](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/marketpulse.yml)
+[![MarketPulse checks](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/marketpulse.yml/badge.svg)](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/marketpulse.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)](https://www.python.org/)
 [![Mode](https://img.shields.io/badge/Demo-synthetic%20%2F%20offline-teal)](#quick-start)
 
@@ -32,9 +32,9 @@ My original bachelor's research compared MLP, Simple RNN, GRU, LSTM and stacked 
 
 ## Dashboard preview
 
-![MarketPulse dashboard screenshot from GitHub Actions](docs/dashboard-preview.jpg)
+![MarketPulse dashboard with a 60-session holdout window](docs/dashboard-preview.jpg)
 
-Actual desktop browser screenshot captured by the automated Playwright test on the synthetic fixture.
+Select **Last 30**, **Last 60** or **All** above the chart. The diagnostics below it show the date range, candidate and persistence mean absolute error, how many closes fell outside the interval, and the date of the largest forecast error. The four headline cards summarize the full holdout. The screenshot shows the 60-session view on the fictional fixture.
 
 ## Measured results — offline fixture
 
@@ -52,7 +52,7 @@ Actual desktop browser screenshot captured by the automated Playwright test on t
 - Promotion gate: **PASS**. Nominal 90% band achieved **86.90%** observed coverage, illustrating imperfect uncertainty under shifted volatility.
 - Persistence always forecasts no change; its sign-match rate is not a meaningful up/down classifier. Do not interpret the difference as trading accuracy or returns.
 - The synthetic data includes deliberately simulated autocorrelation and volatility change. It is a development/verification fixture, **not an independent real-market holdout**.
-- Local verification: **35 passing tests, two optional TensorFlow tests skipped**, Node JavaScript syntax check, FastAPI source/API smoke. The [first published GitHub Actions run](https://github.com/yasamanyord/Data_Science_Portfolio/actions/runs/45823736236) passed all four jobs: offline regression, Playwright desktop/mobile, Docker smoke, and TensorFlow neural contracts/comparison. TensorFlow, the browser binary and Docker were unavailable locally.
+- Local verification: **37 passing tests, two optional TensorFlow tests skipped**, Node JavaScript syntax check, FastAPI source/API smoke. The [first published GitHub Actions run](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/runs/45823736236) passed all four jobs: offline regression, Playwright desktop/mobile, Docker smoke, and TensorFlow neural contracts/comparison. The dashboard was also exercised locally in Chromium at desktop and mobile widths.
 
 Evidence: [experiment report](artifacts/demo/report.json) · [model artifact](artifacts/demo/model.json) · [manifest](artifacts/demo/manifest.json) · [frozen data](artifacts/demo/observations.csv).
 
@@ -161,6 +161,7 @@ The prediction target is the next observed session's log return, converted back 
 | GET / | Browser dashboard |
 | GET /health | Service version, mode, promotion status |
 | GET /api/report | Evidence and complete holdout records |
+| GET /api/diagnostics | Error, interval coverage and worst session for each chart window |
 | GET /api/forecast | Verified, computed last-snapshot forecast or HTTP 409 if blocked |
 | GET /openapi.json | Machine-readable API contract |
 
@@ -202,7 +203,7 @@ Project_2_Stock_Prediction_DL/
 - [x] Offline, reproducible data and experiment; causal transforms
 - [x] Baseline comparison, holdout gate, artifact integrity and regression checks
 - [x] Dashboard, typed JSON API, command-line inference and shadow evaluation
-- [x] 35 local tests passing; two optional neural tests written but skipped locally
+- [x] 37 local tests passing; two optional neural tests written but skipped locally
 - [x] Deployment configuration and CI definition
 - [ ] Run all five neural models against authorized real-market history
 - [ ] Validate on independent walk-forward periods, tickers and market regimes

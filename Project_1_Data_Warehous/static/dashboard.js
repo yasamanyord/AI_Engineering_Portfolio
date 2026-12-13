@@ -70,6 +70,7 @@ function trend(months) {
 async function render() {
   const request=++render.seq, q=new URLSearchParams();
   for(const id of ["start","end","category","country"]) if($(id).value) q.set(id,$(id).value);
+  $("download-monthly").hidden=true;
   $("apply").disabled=true;$("status").textContent="Loading…";$("status").className="";
   try {
     const d=await get("/api/report?"+q);
@@ -81,6 +82,8 @@ async function render() {
     table("ranked",d.products.map(r=>[r.units_rank,r.product_type,number(r.units),money(r.net_cents)]));
     bars("categories",d.categories,r=>r.category);
     bars("regions",d.regions,r=>r.region+" · "+r.country);
+    $("download-monthly").href="/api/monthly.csv?"+q;
+    $("download-monthly").hidden=false;
     $("status").textContent=number(d.summary.sales)+" sale lines in current selection · USD · amounts rounded for display";
   }catch(err){
     if(request!==render.seq) return;
