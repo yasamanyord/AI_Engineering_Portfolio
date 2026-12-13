@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SupportLens · CRM satisfaction</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <a class="brand" href="#overview"
+          ><span class="mark" aria-hidden="true">◉</span> SupportLens</a
+        >
+        <nav aria-label="Dashboard sections">
+          <a href="#overview">Overview</a><a href="#topics">Topics</a
+          ><a href="#review">QA queue</a>
+        </nav>
+        <span id="source"></span>
+      </div>
+    </header>
+    <main id="overview">
+      <section class="intro">
+        <div>
+          <h1>Customer satisfaction</h1>
+          <p>
+            Track survey results and find support conversations that need a
+            closer look.
+          </p>
+        </div>
+        <div class="period">
+          <small>Reporting period</small><strong id="period">Loading…</strong>
+        </div>
+      </section>
+      <div class="filters">
+        <label
+          >Window<select id="days">
+            <option value="14">Last 14 days</option>
+            <option value="28" selected>Last 28 days</option>
+            <option value="56">Last 56 days</option>
+          </select></label
+        ><label
+          >Channel<select id="channel">
+            <option value="">All channels</option>
+          </select></label
+        ><label
+          >Topic<select id="topic">
+            <option value="">All topics</option>
+          </select></label
+        ><button id="reset">Reset filters</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div id="results" aria-busy="true">
+        <section class="kpis" aria-label="Performance indicators">
+          <article class="primary">
+            <h2>Customer satisfaction</h2>
+            <strong id="csat">—</strong>
+            <p id="csat-detail"></p>
+          </article>
+          <article>
+            <h2>Survey response</h2>
+            <strong id="response">—</strong>
+            <p id="response-detail"></p>
+          </article>
+          <article>
+            <h2>Survey invitations</h2>
+            <strong id="invites">—</strong>
+            <p id="invites-detail"></p>
+          </article>
+          <article>
+            <h2>Low ratings</h2>
+            <strong id="low">—</strong>
+            <p>Rated 1 or 2 out of 5</p>
+          </article>
+        </section>
+        <div class="split">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Weekly satisfaction</h2>
+              <span class="key">CSAT</span>
+            </div>
+            <p class="note" id="change"></p>
+            <div id="trend"></div>
+          </section>
+          <section class="panel" id="topics">
+            <h2>Topics to review</h2>
+            <p class="note">
+              Ordered by low-rating count. Select a topic to review its tickets.
+            </p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Topic</th>
+                    <th>Rated</th>
+                    <th>CSAT</th>
+                    <th>Low</th>
+                  </tr>
+                </thead>
+                <tbody id="topic-rows"></tbody>
+              </table>
+            </div>
+            <p class="footnote">
+              * Fewer than 10 ratings. Interpret the percentage with care.
+            </p>
+          </section>
+        </div>
+        <section class="panel queue" id="review">
+          <div class="panel-head">
+            <div>
+              <h2>Quality review queue</h2>
+              <p class="note">
+                Lowest ratings first. Ties prioritize reopened tickets, then
+                longer resolutions.
+              </p>
+            </div>
+            <span class="count" id="queue-count"></span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket / topic</th>
+                  <th>Channel</th>
+                  <th>Rating</th>
+                  <th>Resolution</th>
+                  <th>Survey comment</th>
+                </tr>
+              </thead>
+              <tbody id="tickets"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="page-info" role="status"></span
+            ><button id="prev">Previous</button><button id="next">Next</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+name: SupportLens CRM checks
+on:
+  push:
+    paths: ['Project_3_CRM_Satisfaction/**', '.github/workflows/supportlens.yml']
+  pull_request:
+    paths: ['Project_3_CRM_Satisfaction/**', '.github/workflows/supportlens.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: Project_3_CRM_Satisfaction
+jobs:
+  analytics-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m playwright install --with-deps chromium
+      - run: SCREENSHOT_PATH=dashboard.jpg python tests/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supportlens-browser
+          path: Project_3_CRM_Satisfaction/dashboard.jpg
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t supportlens:ci .
+      - name: Check packaged demo and fixture totals
+        run: |
+          docker run -d --name crm-ci -p 127.0.0.1:8013:8000 --read-only --tmpfs /tmp supportlens:ci
+          trap 'docker logs crm-ci && docker rm -f crm-ci' EXIT
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8013/health
+          curl -fsS http://127.0.0.1:8013/api/report | python -c 'import json,sys; d=json.load(sys.stdin); assert d["summary"]["rated"]==124 and d["queue"]["total"]==25'

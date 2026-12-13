@@ -4,7 +4,7 @@
 
 I combine a computer science background with 5+ years of experience in customer support and CRM operations. My focus is building practical AI-powered workflows that solve real business problems — with reliable data, clear application boundaries, measurable evaluations, and usable software.
 
-This portfolio brings together my latest AI application, an upgraded machine-learning research project, and an end-to-end data-engineering system.
+The four projects cover AI-assisted ticket handling, CRM satisfaction analysis, time-series forecasting and retail data engineering.
 
 [![GitHub](https://img.shields.io/badge/GitHub-yasamanyord-181717?logo=github)](https://github.com/yasamanyord)
 [![Email](https://img.shields.io/badge/Contact-Email-2563EB)](mailto:yasaman.yord@gmail.com)
@@ -16,6 +16,7 @@ Each demo runs locally with synthetic data. Pick a workflow to try, then compare
 | Project | Try this in the application | Inspect the evidence |
 | --- | --- | --- |
 | [BrokerAssist AI](https://github.com/yasamanyord/brokerassist-ai) | Analyze a withdrawal ticket, inspect the policy, then escalate it. Open Operations to see the saved evaluation results. | [Routing regression report](https://github.com/yasamanyord/brokerassist-ai/blob/main/evaluations/regression_report.json) |
+| [SupportLens CRM Satisfaction](Project_3_CRM_Satisfaction/) | Investigate a satisfaction drop, inspect survey participation and open the low-rated payment tickets. | [Metric definitions and worked example](Project_3_CRM_Satisfaction/README.md#try-the-case-study) |
 | [MarketPulse ML](Project_2_Stock_Prediction_DL/) | Select the last 30 observations. Compare model and baseline error and find the session with the largest miss. | [Holdout forecasts and observed prices](Project_2_Stock_Prediction_DL/artifacts/demo/report.json) |
 | [Furniture Sales Intelligence](Project_1_Data_Warehous/) | Filter sales to Bedroom, download the monthly CSV and reconcile its sale-line count with the dashboard. | [Export reconciliation tests](Project_1_Data_Warehous/tests/test_api.py) |
 
@@ -54,6 +55,12 @@ BrokerAssist AI turns this workflow into a browser-based support operations appl
 ---
 
 ## Selected engineering projects
+
+### SupportLens — CRM satisfaction analytics
+
+A support lead can trace a change in CSAT from the weekly trend to the survey responses and tickets behind it. The demo includes 896 fictional closed tickets and supports local CRM CSV imports. Its 28-day example has 124 survey responses, with payment-status conversations accounting for 19 of 25 low ratings.
+
+[Open the project and run the case study](Project_3_CRM_Satisfaction/) · [View the dashboard](Project_3_CRM_Satisfaction/docs/dashboard.jpg) · [Check the automated tests](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/supportlens.yml)
 
 ### MarketPulse ML — Financial time-series forecasting & model operations
 
@@ -127,8 +134,9 @@ An end-to-end analytics application evolved from my original dimensional-modelin
 1. **Start with BrokerAssist AI** for an AI Engineer / Forward Deployed Engineer interview. Run the offline ticket workflow, inspect an evidence-grounded draft, then test a sensitive case and explain why it escalates.
 2. **Explore MarketPulse ML** for experiment design, leakage prevention, model evaluation and release gates.
 3. **Explore Furniture Sales Intelligence** for dependable data pipelines, SQL, analytics APIs and reproducible business reporting.
+4. **Open SupportLens** for CRM survey analysis and a ticket-level quality review.
 
-Each project includes local setup instructions, architecture, test evidence, limitations and a demonstration guide. All three can be explored with synthetic data; no paid API key is required for their offline demonstrations. They run separately and may need different local ports if started together.
+Each project includes local setup instructions, architecture, test evidence, limitations and a demonstration guide. All four can be explored with synthetic data; no paid API key is required for their offline demonstrations. They run separately and may need different local ports if started together.
 
 ## Current engineering focus
 
