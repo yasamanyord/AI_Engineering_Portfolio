@@ -35,6 +35,10 @@ BrokerAssist AI turns this workflow into a browser-based support operations appl
 
 **Readiness:** Working local application and restricted pilot implementation. Live LLM and Zendesk validation, independently reviewed evaluations, company-specific security acceptance and live deployment remain pending. No real funds, external replies or account mutations are performed.
 
+[![BrokerAssist AI — ticket analysis and human review workspace](https://raw.githubusercontent.com/yasamanyord/brokerassist-ai/8d0fb920f340aaa34971ba1e415d609f9e8bc3a6/docs/screenshots/ticket-review.png)](https://github.com/yasamanyord/brokerassist-ai)
+
+*Actual application screenshot from the offline synthetic demo: ticket analysis, policy evidence and human review.*
+
 **Technical review:** [Architecture](https://github.com/yasamanyord/brokerassist-ai/blob/main/docs/architecture.md) · [Evaluation evidence](https://github.com/yasamanyord/brokerassist-ai/blob/main/evaluations/results.json) · [Safety boundaries](https://github.com/yasamanyord/brokerassist-ai/blob/main/docs/safety_boundaries.md) · [Pilot acceptance](https://github.com/yasamanyord/brokerassist-ai/blob/main/docs/pilot_acceptance.md) · [Interview demo](https://github.com/yasamanyord/brokerassist-ai/blob/main/docs/demo_script.md)
 
 ---
