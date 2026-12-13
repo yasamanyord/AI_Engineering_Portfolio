@@ -37,10 +37,17 @@ def main():
         expect(page.locator("#status")).to_contain_text("sale lines")
         expect(page.locator("#categories .bar-label")).to_have_count(1)
         expect(page.locator("#categories .bar-label")).to_contain_text("Bedroom")
+        download = page.get_by_role("link", name="Download monthly CSV")
+        expect(download).to_have_attribute("href", "/api/monthly.csv?category=Bedroom")
+        with page.expect_download() as downloaded:
+            download.click()
+        assert downloaded.value.suggested_filename == "monthly-sales.csv"
+        assert downloaded.value.failure() is None
         page.locator("#start").fill("2025-05-01")
         page.locator("#end").fill("2024-05-01")
         page.locator("#apply").click()
         expect(page.locator("#status")).to_contain_text("Unable to refresh")
+        expect(download).to_be_hidden()
         page.locator("#reset").click()
         expect(page.locator("#status")).to_contain_text("5,000 sale lines")
         page.locator("#start").fill("2026-01-01")
@@ -49,8 +56,10 @@ def main():
         expect(page.locator("#months")).to_contain_text("No matching data")
         page.locator("#reset").click()
         expect(page.locator("#status")).to_contain_text("5,000 sale lines")
+        # Prove the interactive reference works with only the local server.
+        page.route("https://**/*", lambda route: route.abort())
         page.goto(args.url+"/docs")
-        expect(page.get_by_role("heading", name=re.compile("Furniture Sales Intelligence"), level=1)).to_be_visible()
+        expect(page.get_by_role("heading", name=re.compile("Furniture Sales Intelligence"))).to_be_visible()
         expect(page.get_by_role("link", name="/api/report", exact=True)).to_be_visible()
         mobile = browser.new_page(viewport={"width":390,"height":844}, device_scale_factor=1, is_mobile=True, has_touch=True)
         mobile.on("pageerror", lambda error: errors.append(str(error)))

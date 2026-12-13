@@ -90,16 +90,20 @@ def spreadsheet_cell(value):
     return value
 
 
+def write_monthly_csv(stream, rows):
+    fields = ["month", "net_cents", "units", "sales", "prior_year_net_cents", "yoy_pct"]
+    writer = csv.DictWriter(stream, fieldnames=fields)
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({key: spreadsheet_cell(row[key]) for key in fields})
+
+
 def export_monthly(path, destination):
     destination = Path(destination)
     if destination.resolve() == Path(path).resolve():
         raise ValueError("export must not overwrite warehouse database")
     rows = report(path)["monthly"]
-    fields = ["month", "net_cents", "units", "sales", "prior_year_net_cents", "yoy_pct"]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("x", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({k: spreadsheet_cell(row[k]) for k in fields})
+        write_monthly_csv(f, rows)
     return len(rows)

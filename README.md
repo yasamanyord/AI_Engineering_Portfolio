@@ -9,6 +9,16 @@ This portfolio brings together my latest AI application, an upgraded machine-lea
 [![GitHub](https://img.shields.io/badge/GitHub-yasamanyord-181717?logo=github)](https://github.com/yasamanyord)
 [![Email](https://img.shields.io/badge/Contact-Email-2563EB)](mailto:yasaman.yord@gmail.com)
 
+## Review the working projects
+
+Each demo runs locally with synthetic data. Pick a workflow to try, then compare what you see with its source evidence.
+
+| Project | Try this in the application | Inspect the evidence |
+| --- | --- | --- |
+| [BrokerAssist AI](https://github.com/yasamanyord/brokerassist-ai) | Analyze a withdrawal ticket, inspect the policy, then escalate it. Open Operations to see the saved evaluation results. | [Routing regression report](https://github.com/yasamanyord/brokerassist-ai/blob/main/evaluations/regression_report.json) |
+| [MarketPulse ML](Project_2_Stock_Prediction_DL/) | Select the last 30 observations. Compare model and baseline error and find the session with the largest miss. | [Holdout forecasts and observed prices](Project_2_Stock_Prediction_DL/artifacts/demo/report.json) |
+| [Furniture Sales Intelligence](Project_1_Data_Warehous/) | Filter sales to Bedroom, download the monthly CSV and reconcile its sale-line count with the dashboard. | [Export reconciliation tests](Project_1_Data_Warehous/tests/test_api.py) |
+
 ## Featured project: BrokerAssist AI
 
 ### Human-in-the-loop AI support copilot
@@ -31,7 +41,7 @@ BrokerAssist AI turns this workflow into a browser-based support operations appl
 | Evaluation | Versioned golden-case baseline, regression gates, mock tool-call probes and adversarial safety scenarios |
 | Delivery and operations | FastAPI, SQLite, Docker configuration, CI, deployment runbooks and client acceptance criteria |
 
-**Recorded verification on synthetic development data:** 76 automated tests passed; 50/50 golden cases passed; 20/20 safety scenarios passed; 11/11 mocked LLM contract cases passed. The regression gate passed. These are curated test outcomes, not independent production accuracy or proof of live provider reliability.
+**Recorded verification on synthetic development data:** 90 automated tests passed; 50/50 golden cases passed; 20/20 safety scenarios passed; 11/11 mocked LLM contract cases passed. The regression gate passed. These are curated test outcomes, not independent production accuracy or proof of live provider reliability.
 
 **Readiness:** Working local application and restricted pilot implementation. Live LLM and Zendesk validation, independently reviewed evaluations, company-specific security acceptance and live deployment remain pending. No real funds, external replies or account mutations are performed.
 
@@ -51,7 +61,7 @@ BrokerAssist AI turns this workflow into a browser-based support operations appl
 
 [**Explore MarketPulse ML →**](Project_2_Stock_Prediction_DL/README.md)
 
-[![MarketPulse checks](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/marketpulse.yml/badge.svg)](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/marketpulse.yml)
+[![MarketPulse checks](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/marketpulse.yml/badge.svg)](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/marketpulse.yml)
 
 An evolution of my bachelor's thesis comparing neural architectures for next-session stock-price prediction. The upgraded application focuses on reproducible experiments and evidence-based model promotion rather than assuming a complex neural model is always better.
 
@@ -60,11 +70,11 @@ An evolution of my bachelor's thesis comparing neural architectures for next-ses
 - Versioned artifacts, integrity checks, a forecast release gate, empirical uncertainty bands and shadow evaluation.
 - Read-only FastAPI service, browser dashboard, container configuration and CI.
 
-**Recorded verification:** 35 local passing tests; GitHub Actions passed offline regression, desktop/mobile browser, Docker and TensorFlow checks. The selected ridge model's RMSE improved by approximately 6% over persistence on the designed fictional fixture — not evidence of real-market performance or an investable strategy. Real-market validation and live deployment remain pending.
+**Recorded verification:** 37 local passing tests (two optional TensorFlow tests skipped locally); GitHub Actions passed offline regression, desktop/mobile browser, Docker and TensorFlow checks. The selected ridge model's RMSE improved by approximately 6% over persistence on the designed fictional fixture — not evidence of real-market performance or an investable strategy. Real-market validation and live deployment remain pending.
 
 ![MarketPulse dashboard captured in a browser test](Project_2_Stock_Prediction_DL/docs/dashboard-preview.jpg)
 
-[Experiment report](Project_2_Stock_Prediction_DL/artifacts/demo/report.json) · [Model card](Project_2_Stock_Prediction_DL/docs/model_card.md) · [Operations guide](Project_2_Stock_Prediction_DL/docs/operations.md) · [CI evidence](https://github.com/yasamanyord/Data_Science_Portfolio/actions/runs/45823736236) · [Interview demo](Project_2_Stock_Prediction_DL/docs/demo_script.md)
+[Experiment report](Project_2_Stock_Prediction_DL/artifacts/demo/report.json) · [Model card](Project_2_Stock_Prediction_DL/docs/model_card.md) · [Operations guide](Project_2_Stock_Prediction_DL/docs/operations.md) · [CI evidence](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/runs/45823736236) · [Interview demo](Project_2_Stock_Prediction_DL/docs/demo_script.md)
 
 ### Furniture Sales Intelligence — Auditable retail data warehouse
 
@@ -72,7 +82,7 @@ An evolution of my bachelor's thesis comparing neural architectures for next-ses
 
 [**Explore Furniture Sales Intelligence →**](Project_1_Data_Warehous/README.md)
 
-[![Warehouse checks](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/warehouse-checks.yml/badge.svg)](https://github.com/yasamanyord/Data_Science_Portfolio/actions/workflows/warehouse-checks.yml)
+[![Warehouse checks](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/warehouse-checks.yml/badge.svg)](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/workflows/warehouse-checks.yml)
 
 An end-to-end analytics application evolved from my original dimensional-modeling project. It turns recurring sales CSV deliveries into an auditable star schema with trustworthy reporting.
 
@@ -81,11 +91,11 @@ An end-to-end analytics application evolved from my original dimensional-modelin
 - Filterable browser dashboard, read-only FastAPI endpoints and monthly export for Power BI.
 - Data-quality gates, regression checks, backup/restore verification and CI.
 
-**Recorded verification:** 51 automated tests passed; 10/10 independent quality checks passed; the 50,000-row synthetic scale probe and duplicate-replay check passed; GitHub Actions passed tests/regression, desktop/mobile browser and Docker smoke. This is a local synthetic-data application, not a deployed enterprise warehouse.
+**Recorded verification:** 53 automated tests passed; 10/10 independent quality checks passed; the 50,000-row synthetic scale probe and duplicate-replay check passed; GitHub Actions passed tests/regression, desktop/mobile browser and Docker smoke. This is a local synthetic-data application, not a deployed enterprise warehouse.
 
 ![Furniture Sales Intelligence dashboard captured in a browser test](Project_1_Data_Warehous/docs/dashboard-preview.png)
 
-[Architecture](Project_1_Data_Warehous/docs/architecture.md) · [Validation evidence](Project_1_Data_Warehous/evidence/validation.json) · [Client acceptance](Project_1_Data_Warehous/docs/acceptance.md) · [CI evidence](https://github.com/yasamanyord/Data_Science_Portfolio/actions/runs/45825862505) · [Interview demo](Project_1_Data_Warehous/docs/demo_script.md)
+[Architecture](Project_1_Data_Warehous/docs/architecture.md) · [Validation evidence](Project_1_Data_Warehous/evidence/validation.json) · [Client acceptance](Project_1_Data_Warehous/docs/acceptance.md) · [CI evidence](https://github.com/yasamanyord/AI_Engineering_Portfolio/actions/runs/45825862505) · [Interview demo](Project_1_Data_Warehous/docs/demo_script.md)
 
 ---
 

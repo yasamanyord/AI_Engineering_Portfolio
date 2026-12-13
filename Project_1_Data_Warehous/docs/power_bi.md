@@ -30,3 +30,7 @@ Average Sale USD = DIVIDE([Net Revenue USD], [Sale Lines])
 5. Compare totals with `python -m warehouse report`. Keep currency and synthetic-data label visible.
 
 The aggregate is monthly only; raw product/customer filtering and distinct customer metrics are supported by the local dashboard/API, not by this monthly CSV. For a real enterprise report, deploy an approved read-only database/semantic model with date dimension, incremental refresh, permissions and independently reconciled measures. Do not upload actual customer data to public BI services.
+
+### Export an applied selection
+
+In the dashboard, apply the date, country and category controls, then choose **Download monthly CSV** in Sales performance. The browser requests the most recently applied selection. A subsequent ingestion can change the totals between viewing and downloading. An empty selection produces a header-only file. The web download and the CLI export use the same CSV writer. Divide monetary fields by 100 for USD amounts.

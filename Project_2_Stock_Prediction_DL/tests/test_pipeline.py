@@ -75,6 +75,26 @@ class DataTests(unittest.TestCase):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_window_diagnostics_inclusive_bounds_and_worst_error(self):
+        from marketpulse.evaluate import holdout_diagnostics
+        rows = [{"date": date, "actual": actual, "prediction": 10, "persistence": 9,
+                 "lower": 9, "upper": 11} for date, actual in [("a", 9), ("b", 11), ("c", 14)]]
+        result = holdout_diagnostics(rows)
+        self.assertEqual(result["interval_misses"], 1)
+        self.assertAlmostEqual(result["coverage_pct"], 200/3)
+        self.assertEqual(result["candidate_mae"], 2)
+        self.assertAlmostEqual(result["persistence_mae"], 7/3)
+        self.assertEqual(result["largest_error"], {"date": "c", "absolute_error": 4})
+
+    def test_diagnostics_follow_frozen_holdout_dates(self):
+        client = TestClient(app)
+        rows = client.get("/api/report").json()["holdout"]
+        windows = client.get("/api/diagnostics").json()
+        for key, window in (("30", rows[-30:]), ("60", rows[-60:]), ("all", rows)):
+            self.assertEqual(windows[key]["first_date"], window[0]["date"])
+            self.assertEqual(windows[key]["observations"], len(window))
+            self.assertEqual(windows[key]["last_date"], window[-1]["date"])
+
     def test_fold_indices(self):
         n = 840
         a,b = split_indices(n)

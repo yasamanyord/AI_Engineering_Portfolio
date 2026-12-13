@@ -55,3 +55,17 @@ def release_gate(candidate, baseline, tolerance=.02):
               for metric in ("rmse", "mae", "return_mae_pct")}
     return {"passed": all(checks.values()), "checks": checks,
             "tolerance": tolerance, "policy": "candidate <= persistence * (1 + tolerance)"}
+
+
+def holdout_diagnostics(rows):
+    """Describe a historical window using the values actually plotted in the UI."""
+    errors = [abs(row["prediction"] - row["actual"]) for row in rows]
+    baseline_errors = [abs(row["persistence"] - row["actual"]) for row in rows]
+    outside = sum(not row["lower"] <= row["actual"] <= row["upper"] for row in rows)
+    worst_index = max(range(len(rows)), key=errors.__getitem__)
+    return {
+        "observations": len(rows), "first_date": rows[0]["date"], "last_date": rows[-1]["date"],
+        "candidate_mae": float(np.mean(errors)), "persistence_mae": float(np.mean(baseline_errors)),
+        "interval_misses": outside, "coverage_pct": 100 * (len(rows) - outside) / len(rows),
+        "largest_error": {"date": rows[worst_index]["date"], "absolute_error": errors[worst_index]},
+    }
